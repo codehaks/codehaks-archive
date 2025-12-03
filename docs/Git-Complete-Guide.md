@@ -20,40 +20,44 @@ A comprehensive guide to Git version control system, from basics to advanced top
 
 ### Architecture Comparison
 
+#### SVN - Centralized Version Control (CVCS)
+
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#4CAF50','primaryTextColor':'#fff','primaryBorderColor':'#2E7D32','lineColor':'#FF9800','secondaryColor':'#2196F3','tertiaryColor':'#F44336'}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#F44336','primaryTextColor':'#fff','primaryBorderColor':'#C62828','lineColor':'#FF9800','secondaryColor':'#2196F3','tertiaryColor':'#F44336'}}}%%
 graph TD
-    subgraph SVN["SVN - Centralized (CVCS)"]
-        A1[Central Repository]
-        style A1 fill:#F44336,stroke:#C62828,color:#fff
-        B1[Developer 1<br/>Working Copy]
-        style B1 fill:#2196F3,stroke:#1565C0,color:#fff
-        C1[Developer 2<br/>Working Copy]
-        style C1 fill:#2196F3,stroke:#1565C0,color:#fff
-        D1[Developer 3<br/>Working Copy]
-        style D1 fill:#2196F3,stroke:#1565C0,color:#fff
-        
-        B1 -->|checkout/commit| A1
-        C1 -->|checkout/commit| A1
-        D1 -->|checkout/commit| A1
-    end
+    A1[Central Repository]
+    style A1 fill:#F44336,stroke:#C62828,color:#fff
+    B1[Developer 1<br/>Working Copy]
+    style B1 fill:#2196F3,stroke:#1565C0,color:#fff
+    C1[Developer 2<br/>Working Copy]
+    style C1 fill:#2196F3,stroke:#1565C0,color:#fff
+    D1[Developer 3<br/>Working Copy]
+    style D1 fill:#2196F3,stroke:#1565C0,color:#fff
     
-    subgraph Git["Git - Distributed (DVCS)"]
-        A2[Remote Repository]
-        style A2 fill:#4CAF50,stroke:#2E7D32,color:#fff
-        B2[Dev 1 Local Repo<br/>+ Working Copy]
-        style B2 fill:#9C27B0,stroke:#6A1B9A,color:#fff
-        C2[Dev 2 Local Repo<br/>+ Working Copy]
-        style C2 fill:#9C27B0,stroke:#6A1B9A,color:#fff
-        D2[Dev 3 Local Repo<br/>+ Working Copy]
-        style D2 fill:#9C27B0,stroke:#6A1B9A,color:#fff
-        
-        B2 <-->|push/pull| A2
-        C2 <-->|push/pull| A2
-        D2 <-->|push/pull| A2
-        B2 -.->|can share directly| C2
-        C2 -.->|can share directly| D2
-    end
+    B1 -->|checkout/commit| A1
+    C1 -->|checkout/commit| A1
+    D1 -->|checkout/commit| A1
+```
+
+#### Git - Distributed Version Control (DVCS)
+
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#4CAF50','primaryTextColor':'#fff','primaryBorderColor':'#2E7D32','lineColor':'#FF9800','secondaryColor':'#9C27B0','tertiaryColor':'#4CAF50'}}}%%
+graph TD
+    A2[Remote Repository]
+    style A2 fill:#4CAF50,stroke:#2E7D32,color:#fff
+    B2[Dev 1 Local Repo<br/>+ Working Copy]
+    style B2 fill:#9C27B0,stroke:#6A1B9A,color:#fff
+    C2[Dev 2 Local Repo<br/>+ Working Copy]
+    style C2 fill:#9C27B0,stroke:#6A1B9A,color:#fff
+    D2[Dev 3 Local Repo<br/>+ Working Copy]
+    style D2 fill:#9C27B0,stroke:#6A1B9A,color:#fff
+    
+    B2 <-->|push/pull| A2
+    C2 <-->|push/pull| A2
+    D2 <-->|push/pull| A2
+    B2 -.->|can share directly| C2
+    C2 -.->|can share directly| D2
 ```
 
 ### Key Differences
@@ -208,7 +212,6 @@ gitGraph
 %%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#3B82F6','primaryTextColor':'#fff','primaryBorderColor':'#2563EB'}}}%%
 graph TB
     subgraph Permanent["Permanent Branches"]
-        style Permanent fill:#E0F2FE,stroke:#0EA5E9,color:#0C4A6E
         M[main/master<br/>Production Code]
         style M fill:#10B981,stroke:#059669,color:#fff
         D[develop<br/>Integration Branch]
@@ -216,7 +219,6 @@ graph TB
     end
     
     subgraph Temporary["Temporary Branches"]
-        style Temporary fill:#FEF3C7,stroke:#F59E0B,color:#78350F
         F[feature/*<br/>New features]
         style F fill:#8B5CF6,stroke:#7C3AED,color:#fff
         R[release/*<br/>Release preparation]
@@ -338,7 +340,6 @@ flowchart TD
 %%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#667EEA','primaryTextColor':'#fff','primaryBorderColor':'#5A67D8'}}}%%
 graph TB
     subgraph GitFlow["GitFlow - Complex Projects"]
-        style GitFlow fill:#E0E7FF,stroke:#667EEA,color:#312E81
         GF1[Main/Master]
         style GF1 fill:#10B981,stroke:#059669,color:#fff
         GF2[Develop]
@@ -352,7 +353,6 @@ graph TB
     end
     
     subgraph GitHub["GitHub Flow - Continuous Deployment"]
-        style GitHub fill:#FEF3C7,stroke:#F59E0B,color:#78350F
         GH1[Main]
         style GH1 fill:#10B981,stroke:#059669,color:#fff
         GH2[Feature Branches]
@@ -361,7 +361,6 @@ graph TB
     end
     
     subgraph Trunk["Trunk-Based - High Frequency"]
-        style Trunk fill:#D1FAE5,stroke:#10B981,color:#064E3B
         TB1[Main/Trunk]
         style TB1 fill:#10B981,stroke:#059669,color:#fff
         TB2[Short-lived<br/>Feature Branches]
@@ -404,7 +403,6 @@ Interactive rebase allows you to modify commit history.
 %%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#8B5CF6','primaryTextColor':'#fff','primaryBorderColor':'#7C3AED'}}}%%
 graph LR
     subgraph Before["Before Rebase"]
-        style Before fill:#FEE2E2,stroke:#EF4444,color:#7F1D1D
         A1[Commit A]
         style A1 fill:#EF4444,stroke:#DC2626,color:#fff
         B1[Commit B]
@@ -420,7 +418,6 @@ graph LR
     end
     
     subgraph After["After Interactive Rebase"]
-        style After fill:#D1FAE5,stroke:#10B981,color:#064E3B
         A2[Commit A]
         style A2 fill:#EF4444,stroke:#DC2626,color:#fff
         B2[Commit B<br/>squashed with C]
@@ -629,7 +626,6 @@ Automate actions at various points in Git workflow.
 %%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#8B5CF6','primaryTextColor':'#fff','primaryBorderColor':'#7C3AED'}}}%%
 graph LR
     subgraph Client["Client-Side Hooks"]
-        style Client fill:#F3E8FF,stroke:#8B5CF6,color:#581C87
         A[pre-commit]
         style A fill:#EC4899,stroke:#DB2777,color:#fff
         B[prepare-commit-msg]
@@ -643,7 +639,6 @@ graph LR
     end
     
     subgraph Server["Server-Side Hooks"]
-        style Server fill:#FEE2E2,stroke:#EF4444,color:#7F1D1D
         F[pre-receive]
         style F fill:#EF4444,stroke:#DC2626,color:#fff
         G[update]
