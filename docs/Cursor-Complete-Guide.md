@@ -36,7 +36,7 @@ graph TB
     C --> C1[CMD+K inline edits]
     C --> C2[Real-time suggestions]
     
-    D --> D1[@ mentions]
+    D --> D1[File mentions]
     D --> D2[Semantic search]
     
     E --> E1[Batch operations]
