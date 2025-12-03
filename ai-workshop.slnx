@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/docs/">
+    <File Path="docs/CRISPE-Prompting-Framework.md" />
+    <File Path="docs/Prompt-Engineering-Guide.md" />
+  </Folder>
+</Solution>
