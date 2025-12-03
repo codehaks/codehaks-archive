@@ -7,18 +7,33 @@ A comprehensive timeline of key milestones that shaped the development of modern
 ## Timeline Diagram
 
 ```mermaid
-timeline
-    title Major AI Milestones
-    1950 : Turing Test Proposed
-    1956 : Dartmouth Conference
-    1997 : Deep Blue Beats Kasparov
-    2006 : Deep Learning Gains Traction
-    2012 : AlexNet Wins ImageNet
-    2015 : AlphaGo Defeats Go Champion
-    2017 : Transformers Architecture
-    2020 : GPT-3 Released
-    2022 : ChatGPT Launches
-    2023 : Generative AI Boom
+graph TD
+    Start[🌟 AI History Timeline] --> A
+    
+    A["<b>1950</b><br/>Turing Test<br/>Can machines think?<br/>Foundation of AI"]
+    A --> B["<b>1956</b><br/>Dartmouth Conference<br/>Birth of AI field<br/>Term 'AI' coined"]
+    B --> C["<b>1997</b><br/>Deep Blue vs Kasparov<br/>Computer beats chess champion<br/>Strategic AI breakthrough"]
+    C --> D["<b>2006</b><br/>Deep Learning Revolution<br/>Neural networks reborn<br/>Hinton's breakthrough"]
+    D --> E["<b>2012</b><br/>AlexNet Wins ImageNet<br/>Modern AI boom begins<br/>15.3% error rate"]
+    E --> F["<b>2015</b><br/>AlphaGo Defeats Champion<br/>Masters game of Go<br/>Intuition & creativity"]
+    F --> G["<b>2017</b><br/>Transformers Invented<br/>Attention Is All You Need<br/>Foundation of modern LLMs"]
+    G --> H["<b>2020</b><br/>GPT-3 Released<br/>175B parameters<br/>Few-shot learning"]
+    H --> I["<b>2022</b><br/>ChatGPT Launches<br/>1M users in 5 days<br/>AI goes mainstream"]
+    I --> J["<b>2023</b><br/>Generative AI Boom<br/>GPT-4, Midjourney, etc.<br/>Transformation era"]
+    J --> End[🚀 Future of AI]
+    
+    style Start fill:#9C27B0,stroke:#6A1B9A,color:#fff,stroke-width:3px
+    style A fill:#3F51B5,stroke:#1A237E,color:#fff,stroke-width:2px
+    style B fill:#2196F3,stroke:#0D47A1,color:#fff,stroke-width:2px
+    style C fill:#00BCD4,stroke:#006064,color:#fff,stroke-width:2px
+    style D fill:#009688,stroke:#004D40,color:#fff,stroke-width:2px
+    style E fill:#4CAF50,stroke:#1B5E20,color:#fff,stroke-width:2px
+    style F fill:#8BC34A,stroke:#33691E,color:#fff,stroke-width:2px
+    style G fill:#FFC107,stroke:#F57F17,color:#000,stroke-width:2px
+    style H fill:#FF9800,stroke:#E65100,color:#fff,stroke-width:2px
+    style I fill:#FF5722,stroke:#BF360C,color:#fff,stroke-width:2px
+    style J fill:#F44336,stroke:#B71C1C,color:#fff,stroke-width:2px
+    style End fill:#9C27B0,stroke:#6A1B9A,color:#fff,stroke-width:3px
 ```
 
 ---
