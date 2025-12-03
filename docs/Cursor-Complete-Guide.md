@@ -25,132 +25,176 @@ Cursor is an AI-powered code editor built on VS Code, designed to enhance develo
 
 ```mermaid
 graph TB
-    A[Cursor Features] --> B[AI Chat]
-    A --> C[Inline Editing]
-    A --> D[Codebase Context]
-    A --> E[Multi-file Operations]
+    A[Cursor Modes] --> B[Ask Mode]
+    A --> C[Plan Mode]
+    A --> D[Agent Mode]
     
-    B --> B1[Natural language queries]
-    B --> B2[Code generation]
+    B --> B1[Questions & Understanding]
+    B --> B2[Code explanations]
     
-    C --> C1[CMD+K inline edits]
-    C --> C2[Real-time suggestions]
+    C --> C1[Architecture planning]
+    C --> C2[Strategic design]
     
-    D --> D1[File mentions]
-    D --> D2[Semantic search]
+    D --> D1[Code implementation]
+    D --> D2[Multi-file changes]
     
-    E --> E1[Batch operations]
-    E --> E2[Refactoring]
+    E[Features] --> F[Context Management]
+    E --> G[AI Models]
+    E --> H[Auto-completion]
+    
+    F --> F1[File mentions with @]
+    G --> G1[GPT-4o, Claude Sonnet]
+    H --> H1[Real-time suggestions]
 ```
 
 ### Core Capabilities
 
-- **AI-Powered Editing**: Edit code using natural language instructions
-- **Intelligent Chat**: Ask questions about your codebase and get contextual answers
-- **Context-Aware**: Automatically understands your project structure and dependencies
-- **Multi-Modal**: Works with code, documentation, images, and more
-- **VS Code Compatible**: Supports all VS Code extensions and settings
+- **Three Modes**: Ask (questions), Plan (strategy), Agent (implementation)
+- **AI-Powered Editing**: Edit C# code using natural language instructions
+- **Intelligent Understanding**: Get contextual answers about your .NET codebase
+- **Context-Aware**: Automatically understands your solution structure and dependencies
+- **Multi-Model Support**: Choose between GPT-4o, Claude Sonnet, and more
+- **VS Code Compatible**: Supports all VS Code extensions (C# DevKit, ReSharper, etc.)
 
 ---
 
 ## Cursor Modes
 
-Cursor provides multiple modes of interaction to suit different workflows.
+Cursor provides three main modes of interaction to suit different workflows.
 
-### 1. Chat Mode (CMD/CTRL + L)
+### 1. Ask Mode
 
-The primary interface for conversing with AI about your code.
+Quick questions and focused assistance without making changes.
 
 **When to Use:**
-- Asking questions about code
-- Planning implementations
-- Getting explanations
-- Debugging issues
-- Code reviews
+- Asking questions about your codebase
+- Understanding how code works
+- Getting explanations and clarifications
+- Learning about patterns and best practices
+- Debugging issues (diagnosis only)
+- Code reviews and suggestions
 
 **Features:**
 ```
 - Context-aware conversations
 - File attachments via @ mentions
 - Multi-turn dialogue
-- Code generation with citations
-- Image and documentation support
+- Code explanations with citations
+- Documentation and image support
+- No code modifications
 ```
 
-**Example Usage:**
+**Example Usage (C#/.NET):**
 ```
 ❌ Bad: "fix this"
-✅ Good: "I'm getting a null pointer exception in @UserService.ts at line 45. 
-         Can you help identify the cause and suggest a fix?"
+✅ Good: "I'm getting a NullReferenceException in @UserService.cs at line 45. 
+         Can you explain what might be causing this?"
+
+❌ Bad: "help"
+✅ Good: "How does the dependency injection work in @Startup.cs? 
+         Explain the service lifetime differences."
 ```
 
-### 2. Inline Edit Mode (CMD/CTRL + K)
+**Best Practices:**
+- Use Ask mode for exploration and understanding
+- Attach relevant files with @
+- Ask specific questions
+- Use when you want to learn before making changes
 
-Quick edits directly in your code without switching contexts.
+### 2. Plan Mode
+
+Strategic planning for complex features and multi-file changes.
 
 **When to Use:**
-- Quick refactoring
-- Adding comments/documentation
-- Fixing specific issues
-- Implementing small features
-- Renaming/reorganizing code
-
-**Features:**
-```
-- In-place editing
-- Multi-line selections
-- Accept/reject changes
-- Real-time previews
-- Undo/redo support
-```
-
-**Pro Tips:**
-- Select relevant code before invoking
-- Be specific about what to change
-- Use for surgical edits, not major rewrites
-- Review changes before accepting
-
-**Example:**
-```python
-# Select function and press CMD+K
-# Prompt: "Add type hints and docstring"
-
-def calculate(a, b):  # Before
-    return a + b
-
-def calculate(a: float, b: float) -> float:  # After
-    """Calculate the sum of two numbers."""
-    return a + b
-```
-
-### 3. Composer Mode (CMD/CTRL + I)
-
-Advanced mode for multi-file operations and complex tasks.
-
-**When to Use:**
-- Creating new features across multiple files
-- Large-scale refactoring
-- Building components from scratch
-- Architectural changes
-- Migration tasks
+- Planning new features across multiple files
+- Architectural decisions and design
+- Breaking down complex tasks into steps
+- Analyzing refactoring approaches
+- Migration strategies
+- System design discussions
 
 **Features:**
 ```
 - Multi-file awareness
-- Batch operations
-- Planning capabilities
-- Progress tracking
-- Rollback support
+- Step-by-step planning
+- Architectural analysis
+- Dependency mapping
+- Risk assessment
+- Implementation roadmap
+```
+
+**Example Usage (C#/.NET):**
+```csharp
+✅ "I need to add authentication to my ASP.NET Core API.
+    Files involved: @Startup.cs @appsettings.json
+    Requirements:
+    - JWT token authentication
+    - Role-based authorization
+    - Token refresh mechanism
+    - Integration with existing User entity
+    
+    Please create a detailed implementation plan."
+
+✅ "Plan a migration from Entity Framework to Dapper for @ProductRepository.cs
+    while maintaining the same interface. Consider:
+    - Performance implications
+    - Testing strategy
+    - Rollback plan"
 ```
 
 **Best Practices:**
-- Break large tasks into steps
-- Review each file change
-- Test incrementally
-- Use version control
-- Provide clear requirements
+- Use Plan mode before starting complex work
+- Provide clear requirements and constraints
+- Review the plan thoroughly before execution
+- Reference all relevant files
+- Consider breaking large plans into phases
 
-### 4. Tab Autocomplete
+### 3. Agent Mode
+
+Autonomous implementation that executes changes across your codebase.
+
+**When to Use:**
+- Implementing planned features
+- Making code changes and modifications
+- Refactoring existing code
+- Creating new files and components
+- Fixing bugs with code changes
+- Applying patterns across multiple files
+
+**Features:**
+```
+- Direct code modifications
+- Multi-file operations
+- Automatic file creation
+- Batch operations
+- Real-time change preview
+- Undo/rollback support
+```
+
+**Example Usage (C#/.NET):**
+```csharp
+✅ "Implement the authentication plan we discussed.
+    Start with JWT configuration in @Startup.cs"
+
+✅ "Refactor @ProductService.cs to use async/await pattern
+    throughout and add proper error handling"
+
+✅ "Create a new repository pattern implementation for User entity:
+    - Interface: IUserRepository
+    - Implementation: UserRepository
+    - Include: CRUD operations
+    - Add: Unit of Work pattern
+    - Follow: @ProductRepository.cs as reference"
+```
+
+**Pro Tips:**
+- Let Agent mode make changes after you've planned
+- Review changes before accepting
+- Use version control (commit before major changes)
+- Be specific about what to implement
+- Reference examples when applicable
+
+### Tab Autocomplete
 
 AI-powered code completion as you type.
 
@@ -163,10 +207,9 @@ AI-powered code completion as you type.
 }
 ```
 
-**Keyboard Shortcuts:**
+**Usage:**
 - `TAB` - Accept suggestion
 - `ESC` - Reject suggestion
-- `CMD/CTRL + →` - Accept word-by-word
 
 ---
 
@@ -186,43 +229,48 @@ touch .cursorrules
 
 ```plaintext
 # Project: MyApp
-# Language: TypeScript/React
+# Language: C# / ASP.NET Core
 
 ## Code Style
-- Use functional components with TypeScript
-- Prefer arrow functions
-- Use const for immutable values
-- Follow ESLint configuration
+- Use C# 12 features and nullable reference types
+- Follow Microsoft coding conventions
+- Use async/await for I/O operations
+- Enable all recommended analyzers
 
 ## Naming Conventions
-- Components: PascalCase (e.g., UserProfile)
-- Functions: camelCase (e.g., fetchUserData)
-- Constants: UPPER_SNAKE_CASE (e.g., MAX_RETRY_COUNT)
-- Files: kebab-case (e.g., user-profile.tsx)
+- Classes: PascalCase (e.g., UserService)
+- Methods: PascalCase (e.g., GetUserData)
+- Private fields: _camelCase (e.g., _userRepository)
+- Interfaces: IPascalCase (e.g., IUserRepository)
+- Constants: PascalCase (e.g., MaxRetryCount)
 
 ## Architecture
-- Follow feature-based folder structure
-- Keep components under 200 lines
-- Separate business logic from UI
-- Use custom hooks for reusable logic
+- Follow Clean Architecture principles
+- Use Repository pattern for data access
+- Implement dependency injection
+- Separate concerns: Controllers, Services, Repositories
+- Keep classes under 300 lines
 
 ## Testing
-- Write tests for all utilities
-- Use React Testing Library
-- Aim for 80%+ coverage
-- Test user interactions, not implementation
+- Write unit tests for all services
+- Use xUnit for testing framework
+- Use Moq for mocking
+- Aim for 80%+ code coverage
+- Follow AAA pattern (Arrange, Act, Assert)
 
 ## Documentation
-- Add JSDoc comments to public APIs
-- Include usage examples
-- Document complex algorithms
-- Keep README up to date
+- Add XML documentation comments to public APIs
+- Include usage examples in comments
+- Document complex algorithms and business logic
+- Keep README and API documentation up to date
 
 ## AI Instructions
-- Always use TypeScript with strict mode
-- Prefer composition over inheritance
-- Use absolute imports with @ prefix
-- Follow React best practices and hooks rules
+- Always use nullable reference types
+- Implement proper exception handling
+- Use ILogger for logging
+- Follow SOLID principles
+- Use Entity Framework Core for data access
+- Apply validation using FluentValidation
 ```
 
 ### Rule Categories
@@ -241,19 +289,29 @@ touch .cursorrules
 #### 2. Framework-Specific Rules
 
 ```plaintext
-## React Specific
-- Use hooks instead of class components
-- Memoize expensive computations
-- Avoid inline function definitions in JSX
-- Use React.memo for pure components
-- Handle loading and error states
+## ASP.NET Core Web API
+- Use minimal APIs for simple endpoints
+- Use controllers for complex scenarios
+- Implement proper HTTP status codes
+- Use ActionResult<T> for controller actions
+- Apply model validation attributes
+- Use API versioning
 
-## Node.js Specific
-- Use async/await over callbacks
-- Handle errors with try-catch
-- Use environment variables for config
-- Log errors with proper context
-- Implement graceful shutdown
+## Entity Framework Core
+- Use async methods for database operations
+- Implement proper DbContext lifecycle
+- Use migrations for schema changes
+- Apply eager/explicit loading appropriately
+- Implement repository pattern
+- Use value converters for complex types
+
+## Blazor
+- Use component lifecycle methods properly
+- Implement proper state management
+- Use cascading parameters appropriately
+- Apply proper event handling
+- Minimize JavaScript interop
+- Use SignalR for real-time features
 ```
 
 #### 3. Security Rules
@@ -290,32 +348,43 @@ graph TD
     B --> C[Directory Rules]
     C --> D[File-Specific Rules]
     
-    A --> A1[~/.cursorrules]
-    B --> B1[.cursorrules]
-    C --> C1[src/.cursorrules]
-    D --> D1[@ mentions in chat]
+    A --> A1[Global cursorrules]
+    B --> B1[Project cursorrules]
+    C --> C1[Directory cursorrules]
+    D --> D1[Context in chat]
 ```
 
-### Example: Multi-Language Project
+### Example: Multi-Project .NET Solution
 
 ```plaintext
-# Root .cursorrules
+# Root .cursorrules (Solution level)
 - Follow conventional commits
 - Write clear commit messages
 - Update CHANGELOG.md
-- Run tests before commits
+- Run all tests before commits
+- Use semantic versioning
 
-# frontend/.cursorrules
-- TypeScript React application
-- Use Tailwind CSS for styling
-- Component-based architecture
-- Use React Query for data fetching
+# MyApp.API/.cursorrules
+- ASP.NET Core Web API
+- Use minimal APIs for simple endpoints
+- Implement proper error handling middleware
+- Use FluentValidation for input validation
+- Apply proper logging with ILogger
+- Follow RESTful conventions
 
-# backend/.cursorrules
-- Python FastAPI application
-- Use type hints everywhere
-- Follow PEP 8 style guide
-- Use Pydantic for validation
+# MyApp.Core/.cursorrules
+- Class library with business logic
+- No external dependencies
+- Pure C# with interfaces
+- Follow SOLID principles
+- Use Result pattern for error handling
+
+# MyApp.Infrastructure/.cursorrules
+- Entity Framework Core for data access
+- Repository pattern implementation
+- Use async methods throughout
+- Implement proper connection management
+- Apply database migrations
 ```
 
 ---
@@ -444,21 +513,21 @@ graph TD
 @git - Reference git history/diffs
 ```
 
-**Examples:**
+**Examples (C#/.NET):**
 ```
-✅ "Review @UserService.ts and suggest improvements"
-✅ "How does authentication work in @src/auth?"
-✅ "Implement login based on @LoginPage.tsx design"
+✅ "Review @UserService.cs and suggest improvements"
+✅ "How does authentication work in @Auth folder?"
+✅ "Implement login endpoint following pattern in @AuthController.cs"
 ```
 
 #### 2. Selective Context Loading
 
 ```plaintext
 ❌ Bad: "Fix all bugs in @src"
-✅ Good: "Fix null pointer error in @UserService.ts line 45"
+✅ Good: "Fix NullReferenceException in @UserService.cs line 45"
 
-❌ Bad: Attach entire codebase
-✅ Good: Attach only relevant files
+❌ Bad: Attach entire solution
+✅ Good: Attach only relevant files and interfaces
 ```
 
 #### 3. Context Pruning
@@ -478,26 +547,26 @@ graph TD
 
 ```plaintext
 ❌ "Make this better"
-✅ "Refactor this function to reduce cyclomatic complexity 
-    and add error handling for edge cases"
+✅ "Refactor this method to reduce cyclomatic complexity 
+    and add proper exception handling with try-catch blocks"
 
 ❌ "Add tests"
-✅ "Add unit tests using Jest for the calculateTotal function,
-    covering positive values, zero, and negative values"
+✅ "Add xUnit tests for the CalculateTotalAsync method,
+    covering positive decimal values, zero, null inputs, and edge cases"
 ```
 
-#### Provide Context
+#### Provide Context (C#/.NET)
 
 ```plaintext
-✅ "I'm building a React e-commerce app using TypeScript
-    and Redux Toolkit. I need a shopping cart component that..."
+✅ "I'm building an ASP.NET Core e-commerce API using Entity Framework Core
+    and Clean Architecture. I need a shopping cart service that..."
 
-✅ "This function processes user payments. It should:
-    1. Validate payment method
-    2. Check user balance
-    3. Process transaction
-    4. Update database
-    5. Send confirmation email"
+✅ "This method processes user payments in @PaymentService.cs. It should:
+    1. Validate payment method using FluentValidation
+    2. Check user balance from database
+    3. Process transaction with external payment gateway
+    4. Update database using Entity Framework Core
+    5. Send confirmation email using IEmailService"
 ```
 
 #### Iterate and Refine
@@ -509,33 +578,24 @@ Step 3: "Implement password reset functionality"
 Step 4: "Add rate limiting to prevent brute force attacks"
 ```
 
-### Keyboard Shortcuts
-
-| Action | Windows/Linux | macOS |
-|--------|---------------|-------|
-| Open Chat | `Ctrl + L` | `Cmd + L` |
-| Inline Edit | `Ctrl + K` | `Cmd + K` |
-| Composer | `Ctrl + I` | `Cmd + I` |
-| Accept Suggestion | `Tab` | `Tab` |
-| Reject Suggestion | `Esc` | `Esc` |
-| Next Suggestion | `Alt + ]` | `Option + ]` |
-| Previous Suggestion | `Alt + [` | `Option + [` |
-
 ### Performance Optimization
 
 #### 1. Configure .cursorignore
 
 ```plaintext
-# .cursorignore
-node_modules/
-dist/
-build/
+# .cursorignore for .NET projects
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+packages/
 .git/
 *.log
-*.lock
-coverage/
-.next/
-.cache/
+TestResults/
+.editorconfig
+*.DotSettings
 ```
 
 #### 2. Limit Context Window
@@ -559,25 +619,27 @@ coverage/
 
 ### Workflow Optimization
 
-#### 1. Test-Driven Development
+#### 1. Test-Driven Development (C#/.NET)
 
 ```plaintext
-1. Write test in chat: "Create unit test for UserService.login()"
-2. Generate implementation: "Implement the login method to pass these tests"
-3. Refactor: "Refactor login method to reduce complexity"
-4. Review: "Review this implementation for security issues"
+1. Write test: "Create xUnit test for UserService.AuthenticateAsync() 
+   using Moq for IUserRepository"
+2. Generate implementation: "Implement AuthenticateAsync to pass these tests"
+3. Refactor: "Refactor AuthenticateAsync to reduce cyclomatic complexity"
+4. Review: "Review this implementation for security vulnerabilities"
 ```
 
-#### 2. Incremental Development
+#### 2. Incremental Development (C#/.NET)
 
 ```plaintext
 ❌ Bad: "Build a complete e-commerce platform"
 ✅ Good:
-  1. "Create product model and schema"
-  2. "Implement product CRUD API endpoints"
-  3. "Add authentication middleware"
-  4. "Create shopping cart functionality"
-  5. "Implement checkout process"
+  1. "Create Product entity with EF Core configuration"
+  2. "Implement IProductRepository interface and repository"
+  3. "Create ProductService with business logic"
+  4. "Add ProductController with CRUD endpoints"
+  5. "Implement input validation using FluentValidation"
+  6. "Add unit tests for ProductService"
 ```
 
 #### 3. Code Review Workflow
@@ -594,190 +656,345 @@ coverage/
 
 ## Advanced Topics
 
-### 1. Custom Commands
+### 1. .NET-Specific Best Practices
 
-Create reusable AI commands for common tasks.
+**Leveraging Cursor for C# Development:**
+
+```plaintext
+# Effective Context for .NET Projects
+✅ Reference solution structure: @MySolution.sln
+✅ Include project file: @MyApp.csproj
+✅ Reference startup: @Program.cs @Startup.cs
+✅ Include configuration: @appsettings.json
+✅ Reference models and DTOs: @Models folder
+
+# Common .NET Patterns with Cursor
+1. Repository Pattern
+   "Implement repository pattern for @User.cs entity:
+   - Create IUserRepository interface
+   - Implement UserRepository with EF Core
+   - Add async CRUD methods
+   - Include specification pattern
+   - Follow @ProductRepository.cs example"
+
+2. Service Layer
+   "Create service layer for User management:
+   - IUserService interface
+   - UserService implementation
+   - Dependency injection registration
+   - Async operations
+   - Error handling with Result pattern
+   - Logging with ILogger<UserService>"
+
+3. API Controllers
+   "Create RESTful controller for User:
+   - UserController with base ApiController
+   - CRUD endpoints (GET, POST, PUT, DELETE)
+   - Async action methods
+   - DTOs for request/response
+   - FluentValidation integration
+   - Proper status codes and responses
+   - API versioning support"
+
+4. Clean Architecture
+   "Set up Clean Architecture solution:
+   - Domain layer (entities, interfaces, value objects)
+   - Application layer (DTOs, interfaces, use cases)
+   - Infrastructure layer (repositories, EF DbContext)
+   - Presentation layer (API controllers, middleware)
+   - Follow dependency rules"
+
+# .NET-Specific Prompts
+✅ "Add nullable reference type annotations to @UserService.cs"
+✅ "Refactor to use pattern matching and switch expressions"
+✅ "Convert synchronous methods to async/await pattern"
+✅ "Add ILogger dependency and structured logging"
+✅ "Implement health checks for @Startup.cs"
+✅ "Add Swagger documentation with XML comments"
+✅ "Create extension methods for service registration"
+✅ "Implement middleware for exception handling"
+```
+
+**Entity Framework Core Optimization:**
+
+```plaintext
+# Performance Queries
+"Optimize this EF Core query in @UserRepository.cs:
+- Add AsNoTracking() for read-only
+- Use projection with Select()
+- Implement Include() properly
+- Avoid N+1 queries
+- Add pagination
+- Consider compiled queries"
+
+# Migration Management
+"Create EF Core migration for User entity changes:
+- Generate migration with descriptive name
+- Review migration Up/Down methods
+- Add data seeding if needed
+- Test migration on dev database"
+
+# DbContext Configuration
+"Configure DbContext for @MyDbContext.cs:
+- Connection string from configuration
+- Entity configurations in OnModelCreating
+- Global query filters
+- Connection pooling
+- Retry policy for transient failures"
+```
+
+**ASP.NET Core Middleware:**
+
+```plaintext
+"Create custom middleware for request logging:
+- Implement IMiddleware interface
+- Log request/response details
+- Measure execution time
+- Handle exceptions gracefully
+- Register in pipeline with UseMiddleware"
+
+"Add authentication middleware:
+- JWT bearer authentication
+- Configure in Startup.cs
+- Add [Authorize] attributes
+- Implement policy-based authorization
+- Add custom claims"
+```
+
+**Dependency Injection:**
+
+```plaintext
+"Configure dependency injection in @Program.cs:
+- Register services with appropriate lifetime:
+  * Singleton for stateless services
+  * Scoped for per-request services (DbContext)
+  * Transient for lightweight services
+- Use extension methods for organization
+- Register generic repositories
+- Configure options pattern"
+```
+
+### 2. Custom Commands (.NET-Focused)
+
+Create reusable AI commands for common .NET development tasks.
 
 **Settings:**
 ```json
 {
   "cursor.ai.commands": [
     {
-      "name": "Add Comprehensive Tests",
-      "prompt": "Generate comprehensive unit tests for this code including:\n- Happy path\n- Edge cases\n- Error cases\n- Mocking external dependencies"
+      "name": "Add xUnit Tests",
+      "prompt": "Generate comprehensive xUnit tests for this C# code including:\n- Arrange-Act-Assert pattern\n- Happy path scenarios\n- Edge cases and boundary values\n- Exception scenarios\n- Moq for mocking dependencies\n- FluentAssertions for readable assertions\n- [Theory] with [InlineData] for parameterized tests"
     },
     {
-      "name": "Security Review",
-      "prompt": "Review this code for security vulnerabilities:\n- SQL injection\n- XSS\n- CSRF\n- Authentication/Authorization\n- Input validation\n- Data exposure"
+      "name": ".NET Security Review",
+      "prompt": "Review this C# code for security vulnerabilities:\n- SQL injection (Entity Framework misuse)\n- Authentication/Authorization issues\n- Input validation gaps\n- Sensitive data exposure\n- Insecure deserialization\n- Missing security headers\n- Proper use of SecureString\n- CORS configuration issues"
     },
     {
-      "name": "Performance Audit",
-      "prompt": "Analyze this code for performance issues:\n- Time complexity\n- Space complexity\n- Unnecessary computations\n- Database query optimization\n- Caching opportunities"
+      "name": ".NET Performance Audit",
+      "prompt": "Analyze this C# code for performance issues:\n- Async/await misuse (blocking calls)\n- N+1 EF Core queries\n- Missing AsNoTracking()\n- Boxing/unboxing operations\n- String concatenation in loops\n- Unnecessary allocations\n- Missing caching opportunities\n- Database query optimization\n- Memory leaks (event handlers)"
+    },
+    {
+      "name": "Add XML Documentation",
+      "prompt": "Add comprehensive XML documentation to this C# code:\n- <summary> for all public members\n- <param> for all parameters\n- <returns> describing return values\n- <exception> for thrown exceptions\n- <remarks> for implementation details\n- <example> showing usage\n- Include null handling documentation"
+    },
+    {
+      "name": "Apply SOLID Principles",
+      "prompt": "Refactor this C# code to follow SOLID principles:\n- Single Responsibility: Each class has one reason to change\n- Open/Closed: Open for extension, closed for modification\n- Liskov Substitution: Subtypes must be substitutable\n- Interface Segregation: No fat interfaces\n- Dependency Inversion: Depend on abstractions\nProvide before/after comparison"
     }
   ]
 }
 ```
 
-### 2. Multi-File Refactoring
+### 2. Multi-File Refactoring (C#/.NET)
 
 **Strategy:**
 ```plaintext
 1. Plan the refactoring
-   "I want to refactor @src/services to use dependency injection.
-    Please analyze current structure and propose a plan."
+   "I want to refactor @Services folder to implement CQRS pattern with MediatR.
+    Current structure uses direct service calls. Analyze @UserService.cs,
+    @ProductService.cs and propose a detailed migration plan."
 
 2. Review the plan
-   Check if approach makes sense
+   Check if approach makes sense for your architecture
 
 3. Execute incrementally
-   "Let's start with @UserService.ts"
+   "Let's start with @UserService.cs:
+   - Create commands (CreateUserCommand, UpdateUserCommand)
+   - Create queries (GetUserQuery, GetUsersQuery)
+   - Create handlers (CreateUserCommandHandler, etc.)
+   - Update controller to use MediatR"
 
 4. Test after each change
-   Verify functionality remains intact
+   "Generate xUnit tests for the new handlers and verify functionality"
 
 5. Continue systematically
-   Move to next file only after testing
+   Move to next service only after all tests pass
 ```
 
-### 3. Codebase Documentation
+### 3. Codebase Documentation (C#/.NET)
 
 **Automated Documentation:**
 ```plaintext
 # Generate README
-"Create a comprehensive README for @src/api including:
-- Overview
+"Create a comprehensive README for @MyApp.API including:
+- Project overview
+- Prerequisites (.NET 8 SDK, SQL Server)
 - Setup instructions
-- API endpoints
-- Authentication
-- Examples
-- Error codes"
+- Configuration (appsettings.json)
+- Running migrations
+- API documentation link (Swagger)
+- Authentication flow (JWT)"
 
-# Generate API docs
-"Document all endpoints in @api/routes with:
-- Method and path
-- Parameters
-- Request body
-- Response format
-- Error cases
-- Examples"
+# Generate XML documentation
+"Add XML documentation comments to all public methods in @IUserService.cs:
+- <summary> with clear description
+- <param> for each parameter
+- <returns> describing return value
+- <exception> for thrown exceptions
+- <example> showing usage"
 
-# Generate inline docs
-"Add JSDoc comments to all functions in @utils with:
-- Description
-- Parameters
-- Return value
-- Examples
-- Throws"
+# Generate API documentation
+"Document all endpoints in @ProductController.cs with:
+- [Summary] and [Description] attributes
+- Parameter descriptions
+- Response types (ProducesResponseType)
+- Status codes (200, 400, 404, 500)
+- Example request/response bodies"
 ```
 
-### 4. Migration Tasks
+### 4. Migration Tasks (C#/.NET)
 
 **Pattern for Complex Migrations:**
 ```plaintext
 Phase 1: Analysis
-"Analyze @src and identify all components using class-based syntax"
+"Analyze @Repositories folder and identify all direct DbContext usage"
 
 Phase 2: Planning
-"Create a migration plan to convert to functional components with hooks"
+"Create a migration plan to implement Unit of Work pattern 
+ while maintaining existing interfaces"
 
 Phase 3: Execution
-"Convert @UserProfile.tsx to functional component"
+"Migrate @UserRepository.cs to use IUnitOfWork pattern"
 
 Phase 4: Testing
-"Generate tests to verify behavior is unchanged"
+"Generate unit tests to verify repository behavior is unchanged"
 
 Phase 5: Verification
-"Review changes and check for any issues"
+"Review changes and verify all database operations work correctly"
 ```
 
-### 5. AI-Assisted Debugging
+### 5. AI-Assisted Debugging (C#/.NET)
 
 **Systematic Debugging Approach:**
 ```plaintext
 1. Describe the issue
-   "I'm getting [ERROR] when [ACTION]. Here's the stack trace: ..."
+   "I'm getting System.NullReferenceException when calling GetUserAsync(). 
+    Stack trace:
+    at UserService.GetUserAsync(Int32 userId) in UserService.cs:line 45
+    at UserController.GetUser(Int32 id) in UserController.cs:line 23"
 
 2. Share relevant context
-   @ErrorFile.ts @RelatedFile.ts
+   @UserService.cs @UserRepository.cs @IUserRepository.cs
 
 3. Request analysis
-   "What could be causing this error?"
+   "What could be causing this NullReferenceException? 
+    Check for:
+    - Null repository injection
+    - Null database results
+    - Missing null checks
+    - Async/await issues"
 
 4. Implement fix
-   "Apply the suggested fix"
+   "Apply the suggested fix with proper null checks and guard clauses"
 
 5. Add preventive measures
-   "Add error handling and validation to prevent this in the future"
+   "Add:
+   - Nullable reference type annotations
+   - ArgumentNullException guards
+   - Result pattern to avoid nulls
+   - Unit tests for null scenarios"
 ```
 
-### 6. Architecture Design
+### 6. Architecture Design (C#/.NET)
 
 **Collaborative Architecture Planning:**
 ```plaintext
 # System Design
-"I need to design a real-time chat system. Requirements:
+"I need to design a real-time notification system for ASP.NET Core. Requirements:
 - 10,000 concurrent users
-- Message persistence
-- Typing indicators
-- Read receipts
-- File sharing
+- SignalR for real-time communication
+- Message persistence with Entity Framework Core
+- Notification hub with connection management
+- Background processing with IHostedService
 
-Suggest an architecture using modern technologies."
+Suggest an architecture using Clean Architecture principles."
 
-# Component Design
-"Design a React component architecture for a dashboard with:
-- Multiple widget types
-- Drag-and-drop layout
-- Real-time data updates
-- Export capabilities
-- Customizable themes"
+# Microservices Design
+"Design a microservices architecture for an e-commerce platform:
+- Product Service (ASP.NET Core API)
+- Order Service (ASP.NET Core API)
+- Payment Service (ASP.NET Core API)
+- API Gateway (Ocelot)
+- Event-driven communication (RabbitMQ or Azure Service Bus)
+- Shared authentication (IdentityServer4 or Azure AD B2C)"
 ```
 
-### 7. Performance Profiling
+### 7. Performance Profiling (C#/.NET)
 
 ```plaintext
 # Identify Bottlenecks
-"Profile @DataProcessor.ts and identify performance bottlenecks.
+"Profile @DataProcessor.cs and identify performance bottlenecks.
 Look for:
-- Nested loops
-- Redundant operations
-- Inefficient algorithms
-- Memory leaks"
+- N+1 query problems in Entity Framework
+- Synchronous I/O operations (missing async/await)
+- Inefficient LINQ queries
+- Unnecessary database round trips
+- Memory allocations and boxing"
 
 # Optimize
-"Optimize the identified bottlenecks while maintaining functionality"
+"Optimize the identified bottlenecks:
+- Add AsNoTracking() for read-only queries
+- Use compiled queries for frequent operations
+- Implement projection with Select()
+- Add proper indexes to database"
 
 # Benchmark
-"Suggest a benchmarking strategy to measure improvements"
+"Create BenchmarkDotNet tests to measure improvements"
 ```
 
-### 8. Advanced Context Patterns
+### 8. Advanced Context Patterns (C#/.NET)
 
 #### Pattern 1: Layered Context
 ```plaintext
 # Layer 1: High-level context
-"I'm working on a microservices architecture"
+"I'm working on a Clean Architecture ASP.NET Core solution"
 
-# Layer 2: Service context
-"Focusing on the authentication service @src/auth"
+# Layer 2: Layer context
+"Focusing on the Application layer service in @Services folder"
 
 # Layer 3: Specific implementation
-"Implementing JWT token refresh mechanism in @TokenService.ts"
+"Implementing JWT token refresh in @TokenService.cs using ITokenProvider"
 ```
 
 #### Pattern 2: Cross-Reference Pattern
 ```plaintext
-"Implement feature X in @FeatureA.ts following the same pattern
-as feature Y in @FeatureB.ts"
+"Implement ProductRepository in @ProductRepository.cs following the same pattern
+as UserRepository in @UserRepository.cs, including:
+- IRepository<T> interface implementation
+- Async methods
+- Specification pattern
+- Unit of Work integration"
 ```
 
 #### Pattern 3: Constraint-Based Pattern
 ```plaintext
-"Refactor @LegacyService.ts with these constraints:
-- Must maintain backward compatibility
-- Cannot change public API
-- Must pass all existing tests in @LegacyService.test.ts
-- Should improve performance by at least 20%"
+"Refactor @LegacyOrderService.cs with these constraints:
+- Must maintain backward compatibility with existing controllers
+- Cannot change IOrderService interface
+- Must pass all existing xUnit tests in @OrderServiceTests.cs
+- Should improve query performance by at least 30%
+- Must not break existing API contracts"
 ```
 
 ---
@@ -842,26 +1059,28 @@ git checkout -- .  # Rollback
 6. "Does it follow project conventions?"
 ```
 
-### 5. Testing Strategy
+### 5. Testing Strategy (C#/.NET)
 
 ```plaintext
 # Test coverage with AI
-1. "Generate unit tests for @Component"
-2. "Add integration tests for @API"
-3. "Create E2E test scenarios for @Feature"
-4. "Generate test data fixtures"
-5. "Add edge case tests"
+1. "Generate xUnit unit tests for @UserService.cs using Moq for dependencies"
+2. "Add integration tests for @UserController.cs using WebApplicationFactory"
+3. "Create E2E test scenarios for authentication flow using xUnit"
+4. "Generate test data using Bogus library for realistic fixtures"
+5. "Add edge case tests covering null inputs, empty collections, and boundary values"
+6. "Create parameterized tests using [Theory] and [InlineData] attributes"
 ```
 
-### 6. Documentation Workflow
+### 6. Documentation Workflow (C#/.NET)
 
 ```plaintext
 # Progressive documentation
-1. Code → "Add inline comments explaining complex logic"
-2. Function → "Generate JSDoc for public functions"
-3. Module → "Create module-level documentation"
-4. Project → "Update README with new features"
-5. API → "Generate API documentation"
+1. Code → "Add inline comments explaining complex business logic and algorithms"
+2. Method → "Generate XML documentation (<summary>, <param>, <returns>) for public methods"
+3. Class → "Add class-level XML documentation with usage examples"
+4. Project → "Update README.md with new features, setup instructions, and dependencies"
+5. API → "Configure Swagger/OpenAPI with detailed descriptions and examples"
+6. Architecture → "Document architecture decisions in ADR (Architecture Decision Records)"
 ```
 
 ### 7. Security Considerations
@@ -1035,24 +1254,22 @@ Solution:
 
 ## Quick Reference
 
-### Essential Commands
+### Essential Commands (.NET Projects)
 
 ```bash
 # Project Setup
-create .cursorrules              # Define project rules
-create .cursorignore            # Exclude files from context
-
-# Keyboard Shortcuts
-Cmd/Ctrl + L                    # Open chat
-Cmd/Ctrl + K                    # Inline edit
-Cmd/Ctrl + I                    # Composer mode
-Tab                             # Accept suggestion
-Esc                             # Reject suggestion
+create .cursorrules              # Define project rules (coding standards, architecture)
+create .cursorignore            # Exclude files (bin/, obj/, .vs/)
 
 # Context Management
-@file                           # Reference file
-@folder                         # Reference folder
-@code                           # Reference symbol
+@file                           # Reference specific file (e.g., @UserService.cs)
+@folder                         # Reference folder (e.g., @Controllers)
+@code                           # Reference code symbol (e.g., @IUserService)
+
+# .NET Specific Context
+@solution                       # Reference entire solution structure
+@project                        # Reference specific project in solution
+@namespace                      # Reference specific namespace
 ```
 
 ### Decision Trees
@@ -1060,13 +1277,13 @@ Esc                             # Reject suggestion
 #### When to Use Which Mode?
 ```mermaid
 graph TD
-    A{What do you need?} --> B[Answer/Explanation]
-    A --> C[Small Change]
-    A --> D[Large Feature]
+    A{What do you need?} --> B[Understanding/Questions]
+    A --> C[Planning/Strategy]
+    A --> D[Implementation/Changes]
     
-    B --> B1[Chat Mode<br/>Cmd+L]
-    C --> C1[Inline Edit<br/>Cmd+K]
-    D --> D1[Composer<br/>Cmd+I]
+    B --> B1[Ask Mode<br/>Questions & Learning]
+    C --> C1[Plan Mode<br/>Architecture & Design]
+    D --> D1[Agent Mode<br/>Code Changes]
 ```
 
 #### Which Model to Choose?
@@ -1109,18 +1326,36 @@ graph TD
 
 ## Conclusion
 
-Cursor is a powerful AI-assisted development tool that can significantly enhance your productivity when used effectively. Key takeaways:
+Cursor is a powerful AI-assisted development tool that can significantly enhance your .NET development productivity when used effectively. Key takeaways:
 
-1. **Choose the right mode** for your task (Chat, Inline, Composer)
-2. **Define clear rules** in .cursorrules for consistent results
+1. **Choose the right mode** for your task (Ask, Plan, Agent)
+   - Ask: Understanding and learning
+   - Plan: Architecture and strategy
+   - Agent: Implementation and changes
+
+2. **Define clear rules** in .cursorrules for consistent C# coding standards
+
 3. **Select appropriate models** based on task complexity
-4. **Manage context carefully** using @ mentions and .cursorignore
-5. **Iterate and refine** your prompts for better results
-6. **Review AI suggestions** critically before accepting
-7. **Use version control** to track and rollback changes
-8. **Start fresh conversations** when context becomes cluttered
+   - GPT-3.5: Quick, simple tasks
+   - GPT-4o: Balanced general coding
+   - Claude Sonnet/Opus: Complex architecture
 
-Remember: Cursor is a tool to augment your capabilities, not replace your judgment. Always review and understand the code it generates.
+4. **Manage context carefully** using @ mentions and .cursorignore
+
+5. **Focus on .NET best practices**:
+   - Async/await patterns
+   - Dependency injection
+   - Repository pattern
+   - Clean Architecture
+   - SOLID principles
+
+6. **Review AI suggestions** critically before accepting
+
+7. **Use version control** to track and rollback changes
+
+8. **Test thoroughly** with xUnit and proper mocking
+
+Remember: Cursor is a tool to augment your capabilities, not replace your judgment. Always review and understand the code it generates, especially for production applications.
 
 ---
 
