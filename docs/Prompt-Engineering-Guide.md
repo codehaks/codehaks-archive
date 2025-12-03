@@ -114,19 +114,100 @@ mindmap
 
 ### Q&A Strategy
 
-Using question-and-answer format for structured interaction.
+Ask the AI to ask YOU 3-5 clarifying questions before providing a solution. This ensures your prompt becomes more precise and cohesive.
 
 ```mermaid
 sequenceDiagram
     participant User
     participant AI
     
-    User->>AI: Initial Question
-    AI->>User: Clarifying Questions
+    User->>AI: Initial Request + "Ask me 3-5 questions first"
+    AI->>User: 3-5 Clarifying Questions
     User->>AI: Detailed Answers
-    AI->>User: Targeted Solution
-    User->>AI: Follow-up Questions
+    AI->>User: Precise, Targeted Solution
+    User->>AI: Follow-up if needed
     AI->>User: Refined Solution
+```
+
+#### How It Works
+
+Instead of jumping straight to implementation, prompt the AI to gather more information first:
+
+**❌ Without Q&A Strategy:**
+```
+"Create a file size converter for my app"
+```
+Result: Generic solution that may not fit your needs.
+
+**✅ With Q&A Strategy:**
+```
+"I need to create a file size converter for my app. 
+Before you implement it, ask me 3-5 questions to understand 
+my requirements better."
+```
+
+**AI Response:**
+```
+Before I implement the file size converter, I have 5 questions:
+
+1. What technology/framework are you using? (e.g., WPF, WinForms, Web)
+2. What format do you want for the output? (e.g., "1.5 MB", "1.50 MB", "1,536 KB")
+3. What's the maximum file size you need to support? (KB, MB, GB, TB, PB?)
+4. Should it handle negative numbers or only positive?
+5. Do you need it as a method, a converter class, or a XAML value converter?
+```
+
+#### Real-World Examples
+
+**Example 1: Building a Feature**
+```
+User: "I want to add an export feature to my disk scanner app. 
+Ask me 5 questions to understand what I need."
+
+AI: "Great! Here are 5 questions:
+1. What file format(s) do you want to export to? (CSV, JSON, XML, Excel?)
+2. Should users be able to choose what data to include in the export?
+3. Do you need to handle very large datasets (100k+ items)?
+4. Should the export happen synchronously or in the background?
+5. Do you need to remember user's last export preferences?"
+
+User: [Answers specifically]
+
+AI: [Provides tailored solution based on answers]
+```
+
+**Example 2: Debugging Issue**
+```
+User: "My app is running slowly. Ask me 3 questions to help diagnose it."
+
+AI: "To help diagnose the performance issue, please answer:
+1. When does the slowness occur? (Startup, during specific operation, always?)
+2. What's the approximate size of data you're processing?
+3. Have you noticed any patterns? (Gets worse over time, specific files, etc.)"
+
+User: 
+"1. When scanning directories with many files
+2. Around 50,000 files
+3. UI freezes completely during scan"
+
+AI: "Based on your answers, the issue is likely UI thread blocking. 
+Here's a solution using async/await with progress reporting..."
+```
+
+**Example 3: Architecture Decision**
+```
+User: "I need to implement caching in my app. Ask 5 questions first."
+
+AI: "Here are 5 questions about your caching requirements:
+1. What data do you want to cache? (Scan results, file information, settings?)
+2. How long should cached data remain valid?
+3. What's your cache invalidation strategy? (Time-based, event-based, manual?)
+4. Do you need persistent caching (survive app restart)?
+5. What's the expected cache size? (MB, GB?)"
+
+User: [Provides specific answers]
+
+AI: [Recommends appropriate caching strategy]
 ```
 
 #### Pros & Cons
@@ -137,13 +218,25 @@ sequenceDiagram
 | ✅ Reduces misunderstandings | ❌ Requires multiple exchanges |
 | ✅ Better targeted solutions | ❌ May feel tedious for simple tasks |
 | ✅ Builds comprehensive context | ❌ Can break flow for urgent issues |
-| ✅ Discovers edge cases early | |
+| ✅ Discovers edge cases early | ❌ Requires you to think through requirements |
+| ✅ Prevents unnecessary rework | |
+| ✅ AI solution fits your exact needs | |
+
+#### Tips for Using Q&A Strategy
+
+1. **Specify the number of questions**: "Ask me 3 questions" or "Ask me 5 questions"
+2. **Request prioritized questions**: "Ask the 3 most important questions"
+3. **Use for complex tasks**: Best when requirements aren't fully clear
+4. **Skip for simple tasks**: "Add a comment here" doesn't need questions
+5. **Combine with other strategies**: Use Q&A before Chain of Thought
 
 **Best Use Cases:**
 - Complex, multi-faceted problems
 - When requirements are unclear
 - For critical production code
 - When exploring new domains
+- Before major refactoring
+- When choosing between multiple approaches
 
 ---
 
