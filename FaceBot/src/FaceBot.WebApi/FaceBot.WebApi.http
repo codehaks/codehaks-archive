@@ -1,0 +1,10 @@
+@FaceBot.WebApi_HostAddress = https://localhost:7111
+
+
+GET {{FaceBot.WebApi_HostAddress}}/face/bytes
+
+###
+
+GET {{FaceBot.WebApi_HostAddress}}/face/stream
+
+###
