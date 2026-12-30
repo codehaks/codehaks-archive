@@ -1,0 +1,18 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+
+<form method="post">
+
+    <div class="form-group">
+        <label asp-for=Message>Message</label>
+        <input asp-for=Message class="form-control">
+        <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+    </div>
+    <button class="btn btn-primary">Send</button>
+
+
+</form>
