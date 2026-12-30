@@ -1,0 +1,18 @@
+﻿@page
+@model BugBlazor.Pages.IndexModel
+@{
+    ViewData["Title"] = "BugBlazor";
+}
+
+@section styles{
+    <link href="~/lib/toastr/toastr.css" rel="stylesheet" /> }
+<h1>Bug Blazor</h1>
+<hr />
+
+<app>
+    @(await Html.RenderComponentAsync<BugBlazor.Components.App>(RenderMode.Server))
+</app>
+
+@section scripts{
+    <script src="~/lib/toastr/toastr.min.js"></script>
+}

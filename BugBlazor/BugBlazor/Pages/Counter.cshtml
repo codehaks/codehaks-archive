@@ -1,0 +1,16 @@
+﻿@page
+@model BugBlazor.Pages.CounterModel
+@{
+    ViewData["Title"] = "Counter";
+}
+
+@section styles{
+    <link href="~/lib/toastr/toastr.css" rel="stylesheet" /> }
+
+<app>
+    @(await Html.RenderComponentAsync<BugBlazor.Components.Counter>(RenderMode.ServerPrerendered))
+</app>
+
+@section scripts{
+    <script src="~/lib/toastr/toastr.min.js"></script>
+}
